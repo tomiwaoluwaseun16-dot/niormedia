@@ -57,12 +57,14 @@ export default function Header() {
           })}
         </nav>
 
-        <Link
-          href="/contact"
-          className="gold-button hidden text-sm lg:inline-flex"
-        >
-          Get in Touch
-        </Link>
+        <div className="hidden lg:block">
+          <Link
+            href="/contact"
+            className="gold-button text-sm"
+          >
+            Get in Touch
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -79,7 +81,7 @@ export default function Header() {
       {menuOpen && (
         <nav
           id="mobile-navigation"
-          className="border-t border-[#d4af37]/15 bg-[#090909] px-6 py-5 lg:hidden"
+          className="absolute left-0 right-0 top-full min-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#d4af37]/15 bg-[#090909] px-6 py-8 shadow-2xl lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-5">
             {navLinks.map((link) => {
