@@ -4,14 +4,19 @@ interface SectionHeadingProps {
   centered?: boolean;
 }
 
-export default function SectionHeading({ title, subtitle, centered = false }: SectionHeadingProps) {
+export default function SectionHeading({
+  title,
+  subtitle,
+  centered = false,
+}: SectionHeadingProps) {
   return (
-    <div className={`mb-12 ${centered ? 'text-center max-w-3xl mx-auto' : ''}`}>
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+    <div className={`mb-12 ${centered ? 'mx-auto max-w-3xl text-center' : ''}`}>
+      <h2 className="mb-4 text-3xl font-medium tracking-tight text-[#f5f1e8] sm:text-4xl">
         {title}
       </h2>
+
       {subtitle && (
-        <p className="text-lg text-slate-400 leading-relaxed">
+        <p className="text-base leading-relaxed text-white/55 sm:text-lg">
           {subtitle}
         </p>
       )}

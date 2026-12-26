@@ -1,12 +1,36 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  title: "NiorMedia | Digital Growth, Websites & Advertising",
-  description: "NiorMedia provides website development, Meta advertising, lead generation, landing pages and digital growth services designed to help businesses attract and convert more customers.",
+  title: "Nior Media | Digital Experiences That Move Businesses Forward",
+  description:
+    "Nior Media designs and develops premium websites, e-commerce experiences, digital marketing systems and creative video content for ambitious businesses.",
+  metadataBase: new URL("https://niormedia.online"),
+  openGraph: {
+    title: "Nior Media | Digital Experiences That Move Businesses Forward",
+    description:
+      "Web development, digital marketing and creative media designed to move businesses forward.",
+    url: "https://niormedia.online",
+    siteName: "Nior Media",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +41,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google tag (gtag.js) */}
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-G17YHXNWLM"
@@ -32,11 +55,9 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-screen flex flex-col bg-[#090a0f] text-slate-100 antialiased">
+      <body className={`${cormorant.variable} ${manrope.variable} min-h-screen flex flex-col antialiased`}>
         <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
+        <main className="flex-grow">{children}</main>
         <Footer />
       </body>
     </html>

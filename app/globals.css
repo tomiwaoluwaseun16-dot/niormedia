@@ -1,16 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0f;
-  --foreground: #f3f4f6;
-  --accent: #38bdf8;
+  --background: #090909;
+  --foreground: #f5f1e8;
+  --gold: #d4af37;
+  --gold-light: #f2d99a;
+  --surface: #151515;
+  --surface-light: #1c1c1c;
+  --muted: #a1a1aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--background);
+  background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   overflow-x: hidden;
-  selection-background-color: #38bdf8;
-  selection-color: #090a0f;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: #090909;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition: all 200ms ease;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.gold-gradient {
+  background: linear-gradient(110deg, #d4af37, #f2d99a, #b68b24);
+}
+
+.gold-border {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.premium-card {
+  background: var(--surface);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 1.25rem;
+}
+
+.premium-card:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.section-label {
+  color: var(--gold);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #090909;
+  font-weight: 700;
+  border-radius: 0.65rem;
+  padding: 0.9rem 1.5rem;
+}
+
+.gold-button:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-light);
+  border-radius: 0.65rem;
+  padding: 0.9rem 1.5rem;
+}
+
+.outline-button:hover {
+  background: rgba(212, 175, 55, 0.1);
 }

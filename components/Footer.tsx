@@ -1,85 +1,92 @@
-import Link from 'next/link';
+import Link from "next/link";
+
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Our Work", href: "https://portfolio.niormedia.online", external: true },
+  { label: "Our Process", href: "/process" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Free Ad Audit", href: "/free-ad-audit" },
+];
 
 export default function Footer() {
-  const primaryLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services' },
-    { name: 'Work', href: '/work' },
-    { name: 'Process', href: '/process' },
-    { name: 'About', href: '/about' },
-    { name: 'Free Ad Audit', href: '/free-ad-audit' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
-  const legalLinks = [
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms of Service', href: '/terms' },
-  ];
-
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <footer className="border-t border-[#d4af37]/20 bg-[#090909]">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           <div>
-            <Link href="/" className="text-xl font-bold tracking-tight text-white flex items-center gap-2 mb-4">
-              <span className="text-sky-400">Nior</span>Media
+            <Link href="/" className="text-2xl font-semibold tracking-tight">
+              <span className="text-[#d4af37]">NIOR</span>
+              <span className="text-[#f5f1e8]">MEDIA</span>
+              <span className="ml-1 text-[#d4af37]">.</span>
             </Link>
-            <p className="text-sm text-slate-400 max-w-xs mb-4">
-              Digital systems built to grow businesses.
+
+            <p className="mt-5 max-w-sm text-sm leading-7 text-white/55">
+              Turn Attention Into Customers. We create digital experiences,
+              growth systems and creative media that help businesses move
+              forward.
             </p>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h4>
-            <ul className="grid grid-cols-2 gap-2">
-              {primaryLinks.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
+            <h3 className="mb-5 text-lg font-semibold text-[#f2d99a]">
+              Explore
+            </h3>
+
+            <nav className="grid grid-cols-2 gap-x-6 gap-y-4">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined}
+                  className="text-sm text-white/55 hover:text-[#d4af37]"
+                >
+                  {item.label}
+                </Link>
               ))}
-              {legalLinks.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm font-medium text-sky-400 hover:underline">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            </nav>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contact</h4>
-            <div className="space-y-2 text-sm">
-              <p>
-                <span className="text-slate-300">Email:</span>{' '}
-                <a href="mailto:hello@niormedia.online" className="text-sky-400 hover:underline">
-                  hello@niormedia.online
-                </a>
-              </p>
-              <p>
-                <span className="text-slate-300">WhatsApp:</span>{' '}
-                <a 
-                  href="https://wa.me/18259276543" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-sky-400 hover:underline"
-                >
-                  +1 825 927 6543
-                </a>
-              </p>
+            <h3 className="mb-5 text-lg font-semibold text-[#f2d99a]">
+              Start a Conversation
+            </h3>
+
+            <p className="mb-4 text-sm leading-7 text-white/55">
+              Have a project in mind? Tell us what you are building and how we
+              can help.
+            </p>
+
+            <a
+              href="mailto:hello@niormedia.online"
+              className="text-sm font-semibold text-[#d4af37] hover:text-[#f2d99a]"
+            >
+              hello@niormedia.online
+            </a>
+
+            <div className="mt-6">
+              <Link href="/contact" className="outline-button text-sm">
+                Discuss Your Project
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} NiorMedia. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
-            <span>Remote Digital Service Business</span>
+        <div className="mt-14 flex flex-col justify-between gap-5 border-t border-white/10 pt-7 text-xs text-white/40 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} Nior Media. All rights reserved.
+          </p>
+
+          <div className="flex gap-6">
+            <Link href="/privacy" className="hover:text-[#d4af37]">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#d4af37]">
+              Terms of Service
+            </Link>
           </div>
+
+          <p>Built to move businesses forward.</p>
         </div>
       </div>
     </footer>

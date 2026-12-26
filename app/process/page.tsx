@@ -1,5 +1,4 @@
 import Button from "@/components/Button";
-import SectionHeading from "@/components/SectionHeading";
 
 export default function ProcessPage() {
   const steps = [

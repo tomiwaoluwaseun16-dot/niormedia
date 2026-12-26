@@ -1,114 +1,74 @@
+import Image from "next/image";
 import Link from "next/link";
-import GrowthDiagram from "@/components/visuals/GrowthDiagram";
 
 export default function Home() {
-  const featuredProjects = [
-    {
-      title: "Real Estate Lead Generation System",
-      category: "Concept Project — Demonstration",
-      description: "High-converting landing page and automated lead capture funnel designed to qualify property buyers and route inquiries instantly via WhatsApp.",
-    },
-    {
-      title: "Dental Clinic Growth System",
-      category: "Concept Project — Demonstration",
-      description: "Local service website optimized for local search, patient booking conversions, and friction-free consultation requests.",
-    },
-    {
-      title: "Home Services Lead Generation",
-      category: "Concept Project — Demonstration",
-      description: "Conversion-focused service landing page engineered to capture emergency and scheduled home service requests with immediate quotation workflows.",
-    },
-    {
-      title: "E-commerce Acquisition System",
-      category: "Concept Project — Demonstration",
-      description: "Direct-to-consumer product acquisition funnel designed to optimize top-of-funnel traffic, reduce cart abandonment, and structure high-converting retargeting campaigns.",
-    },
-  ];
-
   return (
-    <div className="flex flex-col selection:bg-sky-500 selection:text-slate-950">
-      <main className="flex-grow pt-12 pb-20">
-        {/* Hero Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 text-center">
-          <span className="inline-block px-3 py-1 bg-sky-500/10 border border-sky-500/20 rounded-full text-xs font-semibold text-sky-400 uppercase tracking-widest mb-4">
-            Digital Systems Architecture
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight mb-6">
-            We Build High-Performance Web Systems & Growth Funnels
+    <div className="overflow-hidden">
+      <section className="relative mx-auto grid min-h-[calc(100vh-88px)] max-w-7xl items-start gap-12 px-6 py-12 lg:grid-cols-2 lg:px-10 lg:py-14">
+        <div className="relative z-10">
+
+          <h1 className="mt-0 max-w-2xl text-5xl font-medium leading-[1.08] tracking-tight text-[#f5f1e8] sm:text-6xl lg:text-7xl">
+            Digital experiences
+            <span className="mt-2 block italic text-[#d4af37]">
+              that move businesses forward.
+            </span>
           </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 mb-10">
-            NiorMedia engineers blazing-fast web applications integrated seamlessly with targeted traffic pipelines to turn visitors into paying customers.
+
+          <p className="mt-7 max-w-xl text-base leading-8 text-white/60 sm:text-lg">
+            We combine thoughtful web development, strategic digital
+            marketing and creative media to help ambitious brands build
+            their presence, reach the right audience and create meaningful
+            opportunities.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link
-              href="/free-ad-audit"
-              className="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-sky-500/20"
-            >
-              Get a Free Ad Audit
+
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <Link href="/contact" className="gold-button">
+              Get in Touch <span className="ml-3">→</span>
             </Link>
-            <Link
-              href="/portfolio"
-              className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-800 transition-colors"
-            >
-              Explore Our Portfolio
+
+            <Link href="/work" className="outline-button">
+              Explore Our Work
             </Link>
           </div>
-        </section>
 
-        {/* Growth Engine Diagram */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <GrowthDiagram />
-        </section>
-
-        {/* Featured Concepts Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold text-sky-400 uppercase tracking-widest">Proven Portfolio</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Digital Systems Built for Scale</h2>
-            <p className="text-slate-400 text-sm">Explore our featured concept projects and high-performance web applications engineered to drive real revenue.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredProjects.map((project, idx) => (
-              <div key={idx} className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-all">
-                <div>
-                  <div className="mb-3">
-                    <span className="inline-block px-2.5 py-1 bg-sky-500/10 text-sky-400 text-[10px] font-mono font-bold rounded border border-sky-500/20 uppercase tracking-wider">
-                      {project.category}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{project.description}</p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500 font-mono">System Architecture</span>
-                  <Link href="/free-ad-audit" className="text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors">
-                    Request Similar System →
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-8 sm:p-12">
-            <h3 className="text-2xl font-bold text-white mb-3">Ready to Upgrade Your Business System?</h3>
-            <p className="text-sm text-slate-400 max-w-xl mx-auto mb-6">
-              Let&apos;s analyze your current digital presence and build a tailored solution that drives real revenue.
+          <div className="mt-14 border-t border-white/10 pt-6">
+            <p className="text-[10px] font-semibold tracking-[0.22em] text-white/35">
+              WHAT WE DO
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/free-ad-audit" className="px-6 py-3 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm hover:bg-sky-400 transition-colors">
-                Get a Free Ad Audit
-              </Link>
-              <Link href="/contact" className="px-6 py-3 rounded-xl bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 hover:bg-slate-700 transition-colors">
-                Contact Us Directly
-              </Link>
+
+            <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 text-xs tracking-wide text-white/60">
+              <span>WEB DEVELOPMENT</span>
+              <span>DIGITAL GROWTH</span>
+              <span>CREATIVE MEDIA</span>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-2xl lg:ml-auto">
+          <div className="absolute -inset-8 rounded-full bg-[#d4af37]/10 blur-[90px]" />
+
+          <div className="relative overflow-hidden rounded-2xl border border-[#d4af37]/20 bg-[#151515] shadow-2xl">
+            <Image
+              src="/images/homepage-hero.png"
+              alt="Nior Media creative digital studio showcase"
+              width={1536}
+              height={1024}
+              priority
+              className="h-auto w-full object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+
+          <div className="absolute -bottom-5 left-4 rounded-xl border border-[#d4af37]/25 bg-[#111111] px-5 py-4 shadow-2xl sm:-left-5">
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#d4af37]">
+              OUR PHILOSOPHY
+            </p>
+            <p className="mt-1 text-sm text-white/80">
+              Strategy meets creativity.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -17,12 +17,16 @@ export default function Button({
   type = 'button',
   className = '',
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg text-sm px-6 py-3 cursor-pointer';
-  
+  const baseStyles =
+    'inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-medium transition-all duration-200 cursor-pointer';
+
   const variants = {
-    primary: 'bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold shadow-lg shadow-sky-500/20',
-    secondary: 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700',
-    outline: 'bg-transparent hover:bg-slate-800/50 text-slate-200 border border-slate-700 hover:border-slate-600',
+    primary:
+      'bg-[#d4af37] text-black font-semibold shadow-lg shadow-[#d4af37]/15 hover:bg-[#f2d99a]',
+    secondary:
+      'bg-[#151515] text-white border border-white/10 hover:border-[#d4af37]/50 hover:text-[#d4af37]',
+    outline:
+      'bg-transparent text-[#f5f1e8] border border-[#d4af37]/40 hover:bg-[#d4af37]/10 hover:border-[#d4af37]',
   };
 
   const combinedStyles = `${baseStyles} ${variants[variant]} ${className}`;

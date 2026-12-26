@@ -1,90 +1,115 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Image from "next/image";
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "https://portfolio.niormedia.online", external: true },
+  { label: "Process", href: "/process" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services' },
-    { name: 'Work', href: '/work' },
-    { name: 'Process', href: '/process' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
   return (
-    <header className="sticky top-0 z-50 bg-[#090a0f]/90 backdrop-blur-md border-b border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-          <span className="text-sky-400">Nior</span>Media
+    <header className="sticky top-0 z-50 border-b border-[#d4af37]/15 bg-[#090909]/95 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
+        <Link
+          href="/"
+          aria-label="Nior Media home"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center"
+        >
+          <Image
+            src="/images/nior-monogram-final.png"
+            alt="Nior Media gold N logo"
+            width={64}
+            height={64}
+            priority
+            className="h-12 w-12 object-contain"
+          />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href} 
-              className={`transition-colors hover:text-sky-400 ${pathname === link.href ? 'text-sky-400' : ''}`}
-            >
-              {link.name}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((link) => {
+            const active = !link.external && pathname === link.href;
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className={`text-sm transition-colors hover:text-[#d4af37] ${
+                  active ? "text-[#d4af37]" : "text-white/70"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
-          <Link 
-            href="/free-ad-audit" 
-            className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2.5 rounded-lg text-sm transition-colors shadow-lg shadow-sky-500/20"
-          >
-            Get a Free Ad Audit
-          </Link>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button 
-          onClick={() => setIsOpen(!isOpen)} 
-          className="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none"
-          aria-label="Toggle Menu"
+        <Link
+          href="/contact"
+          className="gold-button hidden text-sm lg:inline-flex"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          Get in Touch
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="rounded-lg border border-[#d4af37]/30 px-4 py-2 text-sm text-[#f2d99a] lg:hidden"
+        >
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {isOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-[#090a0f] border-b border-slate-800 p-6 space-y-4 shadow-2xl">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href} 
-              onClick={() => setIsOpen(false)}
-              className="block text-base font-medium text-slate-300 hover:text-sky-400"
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          className="border-t border-[#d4af37]/15 bg-[#090909] px-6 py-5 lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-5">
+            {navLinks.map((link) => {
+              const active = !link.external && pathname === link.href;
+
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`text-sm ${
+                    active ? "text-[#d4af37]" : "text-white/75"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="gold-button mt-2 w-full text-sm"
             >
-              {link.name}
-            </Link>
-          ))}
-          <div className="pt-4 border-t border-slate-800">
-            <Link 
-              href="/free-ad-audit" 
-              onClick={() => setIsOpen(false)}
-              className="block text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-3 rounded-lg text-sm shadow-lg shadow-sky-500/20"
-            >
-              Get a Free Ad Audit
+              Get in Touch
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
